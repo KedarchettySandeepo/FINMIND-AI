@@ -17,6 +17,12 @@ CREATE TABLE IF NOT EXISTS receipts (
     total_amount DECIMAL(12,2),
     category VARCHAR(50),
     payment_method VARCHAR(100),
+
+    -- Currency conversion fields
+    exchange_rate DECIMAL(18,8) NULL,
+    total_amount_inr DECIMAL(12,2) NULL,
+    conversion_updated_at TIMESTAMP NULL,
+
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
