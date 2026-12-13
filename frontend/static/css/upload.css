@@ -1,0 +1,667 @@
+
+/* FINMIND AI - Upload Page */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0b0a13;
+    color: #f5f3ff;
+    font-family: Inter, Arial, sans-serif;
+}
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 270px;
+    min-width: 270px;
+    background: #11101c;
+    border-right: 1px solid #292638;
+    padding: 30px 21px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 60px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #793de3;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.brand h2 {
+    font-size: 21px;
+    margin: 0;
+}
+
+.brand span {
+    color: #a77aff;
+}
+
+.sidebar-label,
+.eyebrow {
+    color: #a58bff;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.sidebar-nav a {
+    color: #aaa5c0;
+    text-decoration: none;
+    padding: 13px 14px;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    color: #b69aff;
+    background: #29213e;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    color: #858097;
+    font-size: 12px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 42px 48px;
+    min-width: 0;
+}
+
+.page-header {
+    margin-bottom: 35px;
+}
+
+.page-header h1 {
+    font-size: 34px;
+    margin: 8px 0;
+}
+
+.page-header p {
+    color: #9994ac;
+}
+
+.upload-card,
+.result-card {
+    background: #171622;
+    border: 1px solid #302d40;
+    border-radius: 16px;
+    padding: 30px;
+    margin-bottom: 25px;
+}
+
+.drop-zone {
+    min-height: 280px;
+    border: 2px dashed #51416e;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.2s;
+    background: #14121e;
+}
+
+.drop-zone:hover,
+.drop-zone.drag-over {
+    border-color: #9b69ff;
+    background: #20182f;
+}
+
+.upload-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+    background: #30204c;
+    color: #b895ff;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.drop-zone h2 {
+    font-size: 21px;
+    margin: 5px;
+}
+
+.drop-zone p {
+    color: #a99fbd;
+}
+
+.drop-zone small {
+    color: #777187;
+    margin-top: 10px;
+}
+
+.preview-section {
+    margin-top: 25px;
+    text-align: center;
+}
+
+.preview-section img {
+    display: block;
+    max-width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+    margin: 20px auto;
+    border-radius: 10px;
+}
+
+.preview-section button {
+    background: #8951ed;
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 14px 25px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.preview-section button:hover {
+    background: #a071ff;
+}
+
+#uploadStatus {
+    color: #b99aff;
+    margin-top: 20px;
+}
+
+.result-card h2 {
+    margin-top: 0;
+}
+
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin: 25px 0;
+}
+
+.result-grid label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    color: #aaa5bd;
+    font-size: 13px;
+}
+
+.result-grid input,
+.result-grid select {
+    width: 100%;
+    padding: 13px;
+    background: #100f19;
+    border: 1px solid #383349;
+    border-radius: 8px;
+    color: white;
+    outline: none;
+}
+
+.result-grid input:focus,
+.result-grid select:focus {
+    border-color: #9665f5;
+}
+
+.review-note {
+    color: #aaa5bd;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.view-expenses-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: #b895ff;
+    text-decoration: none;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 800px) {
+    .sidebar {
+        width: 190px;
+        min-width: 190px;
+        padding: 20px 12px;
+    }
+
+    .main-content {
+        padding: 25px 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 15px;
+    }
+
+    .brand {
+        margin-bottom: 20px;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .main-content {
+        padding: 22px 15px;
+    }
+
+    .result-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Upload processing states */
+
+.preview-section button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.receipt-item-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+    padding: 14px;
+    border-bottom: 1px solid #302d40;
+    color: #d7d2e5;
+    font-size: 14px;
+}
+
+.receipt-warning {
+    color: #ffc46b;
+    background: #332819;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 13px;
+}
+
+#uploadStatus {
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   FINMIND AI — RECEIPT REVIEW UI
+   Premium dark-purple styling
+========================================= */
+
+:root {
+    --fm-bg: #100e19;
+    --fm-card: #191624;
+    --fm-input: #100e19;
+    --fm-border: #302b40;
+    --fm-purple: #8b5cf6;
+    --fm-purple-light: #a78bfa;
+    --fm-text: #f4f1ff;
+    --fm-muted: #a6a0b8;
+    --fm-success: #34d399;
+    --fm-danger: #fb7185;
+}
+
+/* Main review section */
+#resultSection {
+    margin-top: 28px;
+    padding: 28px;
+    background: var(--fm-card);
+    border: 1px solid var(--fm-border);
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+    animation: fmFadeIn 0.35s ease;
+}
+
+#resultSection h2,
+#resultSection h3 {
+    color: var(--fm-text);
+    margin-bottom: 12px;
+}
+
+#resultSection p {
+    color: var(--fm-muted);
+    line-height: 1.6;
+}
+
+/* Form labels */
+#resultSection label {
+    display: block;
+    margin-bottom: 9px;
+    color: #c4bdd8;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* All review form controls */
+#resultSection input,
+#resultSection select,
+#resultSection textarea {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    color: var(--fm-text);
+    background: var(--fm-input);
+    border: 1px solid var(--fm-border);
+    border-radius: 10px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#resultSection input:focus,
+#resultSection select:focus,
+#resultSection textarea:focus {
+    border-color: var(--fm-purple);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+#resultSection input::placeholder {
+    color: #716b80;
+}
+
+#resultSection input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    cursor: pointer;
+}
+
+/* Review form layout */
+#resultSection .form-group {
+    margin-bottom: 20px;
+}
+
+/* Extracted items heading */
+#resultSection h3 {
+    margin-top: 30px;
+    font-size: 18px;
+}
+
+/* Editable receipt item rows */
+#itemsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.receipt-item-row {
+    display: grid;
+    grid-template-columns: minmax(180px, 2fr) minmax(85px, 0.8fr) minmax(110px, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #211c30;
+    border: 1px solid var(--fm-border);
+    border-radius: 12px;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.receipt-item-row:hover {
+    border-color: #625080;
+    transform: translateY(-1px);
+}
+
+.receipt-item-row input {
+    height: 43px;
+    margin: 0;
+}
+
+.receipt-item-row .item-name {
+    min-width: 0;
+}
+
+.receipt-item-row .item-quantity,
+.receipt-item-row .item-price {
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Add / Remove item buttons */
+#addItemBtn,
+.receipt-item-row button,
+#confirmSaveBtn,
+#cancelReviewBtn,
+#uploadAnotherBtn {
+    min-height: 42px;
+    padding: 10px 17px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#addItemBtn {
+    margin-top: 15px;
+    color: var(--fm-purple-light);
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(139, 92, 246, 0.35);
+}
+
+#addItemBtn:hover {
+    color: white;
+    background: rgba(139, 92, 246, 0.25);
+    border-color: var(--fm-purple);
+}
+
+.receipt-item-row button {
+    color: #fda4af;
+    background: rgba(251, 113, 133, 0.09);
+    border: 1px solid rgba(251, 113, 133, 0.25);
+}
+
+.receipt-item-row button:hover {
+    color: white;
+    background: rgba(251, 113, 133, 0.2);
+}
+
+/* Main action buttons */
+#confirmSaveBtn {
+    color: white;
+    background: linear-gradient(135deg, #7c3aed, #9333ea);
+    border: 1px solid transparent;
+    box-shadow: 0 5px 18px rgba(124, 58, 237, 0.2);
+}
+
+#confirmSaveBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.3);
+}
+
+#cancelReviewBtn {
+    margin-left: 8px;
+    color: #c4bdd8;
+    background: #252033;
+    border: 1px solid var(--fm-border);
+}
+
+#cancelReviewBtn:hover {
+    color: white;
+    border-color: var(--fm-purple);
+}
+
+/* Button disabled state */
+#resultSection button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Warning messages */
+#warningsContainer {
+    margin-top: 16px;
+}
+
+.receipt-warning {
+    padding: 12px 15px;
+    margin-bottom: 8px;
+    color: #fcd34d !important;
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.2);
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+/* Success section */
+#successSection {
+    margin-top: 25px;
+    padding: 25px;
+    color: var(--fm-success);
+    background: rgba(52, 211, 153, 0.07);
+    border: 1px solid rgba(52, 211, 153, 0.25);
+    border-radius: 14px;
+}
+
+/* Upload status */
+#uploadStatus {
+    margin-top: 14px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Smooth appearance */
+@keyframes fmFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive layout */
+@media (max-width: 768px) {
+    #resultSection {
+        padding: 18px;
+    }
+
+    .receipt-item-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .receipt-item-row .item-name {
+        grid-column: 1 / -1;
+    }
+
+    .receipt-item-row button {
+        grid-column: 1 / -1;
+    }
+
+    #confirmSaveBtn,
+    #cancelReviewBtn {
+        width: 100%;
+        margin: 6px 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .receipt-item-row {
+        grid-template-columns: 1fr;
+    }
+
+    .receipt-item-row .item-name {
+        grid-column: auto;
+    }
+
+    .receipt-item-row button {
+        grid-column: auto;
+    }
+}
+
+
+/* =================================
+   SUCCESS SCREEN POLISH
+================================= */
+
+#successSection {
+    padding: 28px;
+    margin-top: 25px;
+    background: linear-gradient(
+        135deg,
+        rgba(16, 185, 129, 0.09),
+        rgba(52, 211, 153, 0.025)
+    );
+    border: 1px solid rgba(52, 211, 153, 0.25);
+    border-radius: 16px;
+}
+
+#successSection h2 {
+    color: #34d399;
+    margin-bottom: 8px;
+}
+
+#successSection p {
+    color: #a7f3d0;
+    overflow-wrap: anywhere;
+}
+
+#successSection a {
+    display: inline-block;
+    margin-top: 12px;
+    color: #a78bfa;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+#successSection a:hover {
+    color: #c4b5fd;
+    text-decoration: underline;
+}
+
+#uploadAnotherBtn {
+    margin-left: 12px;
+    color: white;
+    background: #7c3aed;
+    border: 1px solid #8b5cf6;
+}
+
+#uploadAnotherBtn:hover {
+    background: #6d28d9;
+    transform: translateY(-2px);
+}
+
+#successSection[hidden],
+#resultSection[hidden],
+#previewSection[hidden] {
+    display: none !important;
+}

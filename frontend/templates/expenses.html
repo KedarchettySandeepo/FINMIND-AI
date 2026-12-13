@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Expenses | FINMIND AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/expenses.css') }}">
+</head>
+
+<body>
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">F</div>
+            <h2>FINMIND <span>AI</span></h2>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+            <a href="/">Dashboard</a>
+            <a href="/upload">+ Upload Receipt</a>
+            <a href="/expenses" class="active">Expenses</a>
+            <a href="/analytics">Analytics</a>
+            <a href="/reports">Reports</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>FINMIND AI v1.0</p>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- PAGE HEADER -->
+        <header class="page-header">
+
+            <div>
+                <p class="eyebrow">WORKSPACE / TRANSACTIONS</p>
+                <h1>Expenses</h1>
+                <p>Manage and track all your recorded expenses.</p>
+            </div>
+
+            <a href="/upload" class="upload-button">
+                + Add Receipt
+            </a>
+
+        </header>
+
+        <!-- STATISTICS -->
+        <section class="expense-stats">
+
+            <div class="expense-stat-card">
+                <span>Total Receipts</span>
+                <h2 id="receiptCount">0</h2>
+            </div>
+
+            <div class="expense-stat-card">
+                <span>Showing Results</span>
+                <h2 id="resultCount">0</h2>
+            </div>
+
+        </section>
+
+        <!-- FILTER TOOLBAR -->
+        <section class="expense-toolbar">
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search merchant..."
+                aria-label="Search merchant"
+            >
+
+            <select id="categoryFilter" aria-label="Filter by category">
+                <option value="">All Categories</option>
+                <option value="Food">Food</option>
+                <option value="Travel">Travel</option>
+                <option value="Shopping">Shopping</option>
+                <option value="Office">Office</option>
+                <option value="Healthcare">Healthcare</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <input
+                type="date"
+                id="startDate"
+                aria-label="Start date"
+            >
+
+            <input
+                type="date"
+                id="endDate"
+                aria-label="End date"
+            >
+
+            <button type="button" id="filterBtn">
+                Apply Filters
+            </button>
+
+            <button type="button" id="resetBtn" class="reset-button">
+                Reset
+            </button>
+
+        </section>
+
+        <!-- TRANSACTIONS TABLE -->
+        <section class="expenses-table-card">
+
+            <div class="table-heading">
+                <h2>All Transactions</h2>
+                <span id="tableStatus" aria-live="polite">
+                    Loading expenses...
+                </span>
+            </div>
+
+            <div class="table-scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Merchant</th>
+                            <th>Date</th>
+                            <th>Category</th>
+                            <th>Payment</th>
+                            <th>Amount</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="expensesTableBody">
+
+                        <tr>
+                            <td colspan="6">
+                                Loading expenses...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/expenses.js') }}"></script>
+
+</body>
+</html>

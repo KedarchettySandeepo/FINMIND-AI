@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FINMIND AI | Expense Intelligence</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/anomalies.css') }}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">F</div>
+            <span>FINMIND<span class="brand-ai"> AI</span></span>
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav>
+            <a href="/" class="nav-link">◈ Dashboard</a>
+            <a href="/upload" class="nav-link">＋ Upload Receipt</a>
+            <a href="/expenses" class="nav-link">▤ Expenses</a>
+            <a href="/analytics" class="nav-link">▥ Analytics</a>
+            <a href="/anomalies" class="nav-link active">⌁ Expense Intelligence</a>
+            <a href="/reports" class="nav-link">▧ Reports</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="ai-status">
+                <span class="status-dot"></span>
+                AI SYSTEM ONLINE
+            </div>
+            <p>FINMIND AI v1.0</p>
+        </div>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">
+                    WORKSPACE / EXPENSE INTELLIGENCE
+                </p>
+
+                <h1>Expense Intelligence</h1>
+
+                <p class="subtitle">
+                    Detect unusual spending and identify transactions
+                    that deserve your attention.
+                </p>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="live-indicator">● LIVE ANALYSIS</span>
+
+                <button id="refreshBtn" class="primary-button" type="button">
+                    ↻ Refresh Analysis
+                </button>
+            </div>
+        </header>
+
+        <!-- Status -->
+        <div id="analysisStatus" class="analysis-status" role="status">
+            Loading expense intelligence...
+        </div>
+
+        <!-- Summary Cards -->
+        <section class="stats-grid anomaly-stats">
+
+            <div class="stat-card">
+                <p>Receipts Analyzed</p>
+                <h2 id="receiptsAnalyzed">0</h2>
+                <span>Transactions examined</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Anomalies</p>
+                <h2 id="totalAnomalies">0</h2>
+                <span>Items requiring review</span>
+            </div>
+
+            <div class="stat-card risk-stat">
+                <p>High-Risk Alerts</p>
+                <h2 id="highRiskCount">0</h2>
+                <span>Priority review</span>
+            </div>
+
+            <div class="stat-card warning-stat">
+                <p>Medium-Risk Alerts</p>
+                <h2 id="mediumRiskCount">0</h2>
+                <span>Further investigation</span>
+            </div>
+
+        </section>
+
+        <!-- Detection Information -->
+        <section class="panel detection-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h3>Detection Engine</h3>
+                    <p>Rules currently used by FINMIND AI</p>
+                </div>
+
+                <span class="engine-status">
+                    <span class="status-dot"></span>
+                    OPERATIONAL
+                </span>
+            </div>
+
+            <div class="detection-grid">
+
+                <div class="detection-item">
+                    <span class="detection-icon">↗</span>
+                    <div>
+                        <h4>High Expenses</h4>
+                        <p>Compares expenses against historical category median.</p>
+                    </div>
+                </div>
+
+                <div class="detection-item">
+                    <span class="detection-icon">⧉</span>
+                    <div>
+                        <h4>Duplicate Transactions</h4>
+                        <p>Matches merchant, date and converted amount.</p>
+                    </div>
+                </div>
+
+                <div class="detection-item">
+                    <span class="detection-icon">⌁</span>
+                    <div>
+                        <h4>Repeated Merchants</h4>
+                        <p>Identifies repeated transactions on the same day.</p>
+                    </div>
+                </div>
+
+                <div class="detection-item">
+                    <span class="detection-icon">✓</span>
+                    <div>
+                        <h4>Receipt Validation</h4>
+                        <p>Checks item totals, subtotal, tax and grand total.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Filters -->
+        <section class="panel filter-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h3>Detected Anomalies</h3>
+                    <p id="resultCount">Loading findings...</p>
+                </div>
+            </div>
+
+            <div class="anomaly-filters">
+
+                <div class="filter-field">
+                    <label for="severityFilter">Severity</label>
+
+                    <select id="severityFilter">
+                        <option value="all">All severities</option>
+                        <option value="high">High risk</option>
+                        <option value="medium">Medium risk</option>
+                        <option value="low">Low risk</option>
+                    </select>
+                </div>
+
+                <div class="filter-field">
+                    <label for="typeFilter">Detection type</label>
+
+                    <select id="typeFilter">
+                        <option value="all">All types</option>
+                        <option value="high_expense">High expense</option>
+                        <option value="possible_duplicate">Possible duplicate</option>
+                        <option value="repeated_merchant">Repeated merchant</option>
+                        <option value="total_mismatch">Total mismatch</option>
+                        <option value="item_total_mismatch">Item mismatch</option>
+                    </select>
+                </div>
+
+                <div class="filter-field search-field">
+                    <label for="searchInput">Search merchant</label>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search transactions..."
+                    >
+                </div>
+
+                <button id="resetFiltersBtn"
+                        class="secondary-button"
+                        type="button">
+                    Reset Filters
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- Anomaly Cards -->
+        <section id="anomaliesContainer" class="anomalies-container">
+
+            <div class="empty-anomalies">
+                Loading anomaly results...
+            </div>
+
+        </section>
+
+        <!-- Disclaimer -->
+        <section class="disclaimer-panel">
+            <span>ⓘ</span>
+
+            <p>
+                An anomaly indicates unusual data or spending behaviour.
+                It does not establish fraud or wrongdoing.
+                Review the original receipt before taking action.
+            </p>
+        </section>
+
+        <footer>
+            FINMIND AI © 2026 · Intelligent Expense Management
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/anomalies.js') }}"></script>
+
+</body>
+</html>

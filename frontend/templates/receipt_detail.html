@@ -1,0 +1,454 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Receipt Details | FINMIND AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/receipt_detail.css') }}">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body data-receipt-id="{{ receipt_id }}">
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">F</div>
+            <div>
+                <h2>FINMIND<span>AI</span></h2>
+                <p>Expense Intelligence</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="/" class="nav-link">
+                <i data-lucide="layout-dashboard"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="/upload" class="nav-link">
+                <i data-lucide="upload"></i>
+                <span>Upload Receipt</span>
+            </a>
+
+            <a href="/expenses" class="nav-link active">
+                <i data-lucide="receipt"></i>
+                <span>Expenses</span>
+            </a>
+
+            <a href="/analytics" class="nav-link">
+                <i data-lucide="chart-no-axes-combined"></i>
+                <span>Analytics</span>
+            </a>
+
+            <a href="/reports" class="nav-link">
+                <i data-lucide="file-chart-column"></i>
+                <span>Reports</span>
+            </a>
+
+            <a href="/settings" class="nav-link">
+                <i data-lucide="settings"></i>
+                <span>Settings</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="ai-status">
+                <span class="status-dot"></span>
+                AI Engine Active
+            </div>
+            <p>FINMIND AI v1.0.0</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+
+            <div class="page-heading">
+                <div class="breadcrumb">
+                    <a href="/expenses">Expenses</a>
+                    <span>/</span>
+                    <span>Receipt Details</span>
+                </div>
+
+                <h1>Receipt Details</h1>
+                <p>Review and manage your extracted receipt information.</p>
+            </div>
+
+            <div class="topbar-actions">
+
+                <a href="/expenses" class="back-button">
+                    <i data-lucide="arrow-left"></i>
+                    Back to Expenses
+                </a>
+
+                <button type="button" id="saveReceiptBtn"
+                        class="save-button">
+                    <i data-lucide="save"></i>
+                    Save Changes
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- LOADING -->
+        <div id="loadingState" class="loading-state">
+            <div class="loader"></div>
+            <p>Loading receipt information...</p>
+        </div>
+
+
+        <!-- ERROR -->
+        <div id="errorState" class="error-state hidden">
+            <i data-lucide="alert-circle"></i>
+            <h2>Unable to load receipt</h2>
+            <p id="errorMessage">Something went wrong.</p>
+            <button onclick="location.reload()">Try Again</button>
+        </div>
+
+
+        <!-- RECEIPT CONTENT -->
+        <section id="receiptContent" class="receipt-content hidden">
+
+            <!-- RECEIPT SUMMARY -->
+            <div class="summary-grid">
+
+                <div class="summary-card">
+                    <div class="summary-icon purple">
+                        <i data-lucide="wallet"></i>
+                    </div>
+                    <div>
+                        <p>Total Amount</p>
+                        <h2 id="summaryTotal">--</h2>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon blue">
+                        <i data-lucide="store"></i>
+                    </div>
+                    <div>
+                        <p>Merchant</p>
+                        <h2 id="summaryMerchant">--</h2>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon green">
+                        <i data-lucide="shopping-bag"></i>
+                    </div>
+                    <div>
+                        <p>Total Items</p>
+                        <h2 id="summaryItems">0</h2>
+                    </div>
+                </div>
+
+                <div class="summary-card">
+                    <div class="summary-icon orange">
+                        <i data-lucide="calendar"></i>
+                    </div>
+                    <div>
+                        <p>Transaction Date</p>
+                        <h2 id="summaryDate">--</h2>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- TWO COLUMN LAYOUT -->
+            <div class="details-layout">
+
+                <!-- LEFT COLUMN -->
+                <div class="details-left">
+
+                    <!-- TRANSACTION INFORMATION -->
+                    <section class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h2>Transaction Information</h2>
+                                <p>Edit the extracted receipt information.</p>
+                            </div>
+
+                            <span class="editable-tag">
+                                <i data-lucide="pencil"></i>
+                                Editable
+                            </span>
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div class="form-group full-width">
+                                <label for="merchantName">Merchant Name</label>
+                                <input type="text" id="merchantName"
+                                       placeholder="Enter merchant name">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="transactionDate">Transaction Date</label>
+                                <input type="date" id="transactionDate">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="category">Category</label>
+                                <select id="category">
+                                    <option value="Food">Food</option>
+                                    <option value="Travel">Travel</option>
+                                    <option value="Shopping">Shopping</option>
+                                    <option value="Office">Office</option>
+                                    <option value="Healthcare">Healthcare</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="currency">Currency</label>
+                                <input type="text" id="currency"
+                                       maxlength="3" placeholder="USD">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="paymentMethod">Payment Method</label>
+                                <input type="text" id="paymentMethod"
+                                       placeholder="Debit / Cash / UPI">
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- FINANCIAL BREAKDOWN -->
+                    <section class="panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h2>Financial Breakdown</h2>
+                                <p>Review the transaction amounts.</p>
+                            </div>
+                        </div>
+
+                        <div class="financial-fields">
+
+                            <div class="form-group">
+                                <label for="subtotal">Subtotal</label>
+                                <input type="number" id="subtotal"
+                                       min="0" step="0.01">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="taxAmount">Tax Amount</label>
+                                <input type="number" id="taxAmount"
+                                       min="0" step="0.01">
+                            </div>
+
+                            <div class="form-group total-field">
+                                <label for="totalAmount">Total Amount</label>
+                                <input type="number" id="totalAmount"
+                                       min="0" step="0.01">
+                            </div>
+
+                        </div>
+
+                        <div id="calculationWarning"
+                             class="calculation-warning hidden">
+                            <i data-lucide="alert-triangle"></i>
+                            <span>Subtotal + tax does not match the total.</span>
+                        </div>
+
+                    </section>
+
+
+                    <!-- ITEM BREAKDOWN -->
+                    <section class="panel">
+
+                        <div class="panel-header item-panel-header">
+                            <div>
+                                <h2>Purchased Items</h2>
+                                <p>Manage individual items from this receipt.</p>
+                            </div>
+
+                            <button type="button" id="addItemBtn"
+                                    class="add-item-button">
+                                <i data-lucide="plus"></i>
+                                Add Item
+                            </button>
+                        </div>
+
+                        <div class="items-table-wrapper">
+
+                            <table class="items-table">
+
+                                <thead>
+                                    <tr>
+                                        <th>Item Name</th>
+                                        <th>Quantity</th>
+                                        <th>Price</th>
+                                        <th>Amount</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="itemsTableBody">
+                                    <!-- JavaScript inserts items -->
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                        <div class="items-footer">
+                            <span id="itemCount">0 items</span>
+                            <strong id="itemsTotal">--</strong>
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- RIGHT COLUMN -->
+                <div class="details-right">
+
+                    <!-- ORIGINAL RECEIPT -->
+                    <section class="panel image-panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h2>Original Receipt</h2>
+                                <p>Uploaded receipt image.</p>
+                            </div>
+                        </div>
+
+                        <div class="receipt-image-container">
+
+                            <img id="receiptImage"
+                                 src=""
+                                 alt="Original receipt image"
+                                 class="receipt-image">
+
+                            <div id="imageError" class="image-error hidden">
+                                <i data-lucide="image-off"></i>
+                                <p>Receipt image unavailable</p>
+                            </div>
+
+                        </div>
+
+                        <a id="openOriginalImage"
+                           href="#"
+                           target="_blank"
+                           rel="noopener noreferrer"
+                           class="open-image-button">
+                            <i data-lucide="external-link"></i>
+                            Open Original Image
+                        </a>
+
+                    </section>
+
+
+                    <!-- RECEIPT METADATA -->
+                    <section class="panel metadata-panel">
+
+                        <h2>Receipt Metadata</h2>
+
+                        <div class="metadata-row">
+                            <span>Receipt ID</span>
+                            <strong id="receiptIdDisplay">--</strong>
+                        </div>
+
+                        <div class="metadata-row">
+                            <span>Original Filename</span>
+                            <strong id="filenameDisplay">--</strong>
+                        </div>
+
+                        <div class="metadata-row">
+                            <span>Created At</span>
+                            <strong id="createdAtDisplay">--</strong>
+                        </div>
+
+                        <div class="metadata-row">
+                            <span>AI Extraction</span>
+                            <span class="ai-badge">
+                                <span class="status-dot"></span>
+                                Processed
+                            </span>
+                        </div>
+
+                    </section>
+
+
+                    <!-- AI INFORMATION -->
+                    <section class="ai-information">
+
+                        <div class="ai-information-icon">
+                            <i data-lucide="sparkles"></i>
+                        </div>
+
+                        <div>
+                            <h3>AI Extracted Data</h3>
+                            <p>
+                                Information on this page was extracted
+                                using Gemini AI. Review it before saving
+                                any corrections.
+                            </p>
+                        </div>
+
+                    </section>
+
+                </div>
+
+            </div>
+
+
+            <!-- BOTTOM SAVE ACTION -->
+            <div class="bottom-actions">
+
+                <a href="/expenses" class="cancel-button">
+                    Cancel
+                </a>
+
+                <button type="button" id="bottomSaveBtn"
+                        class="save-button">
+                    <i data-lucide="save"></i>
+                    Save Changes
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<!-- TOAST NOTIFICATION -->
+<div id="toast" class="toast hidden">
+    <i data-lucide="check-circle"></i>
+    <span id="toastMessage">Changes saved successfully.</span>
+</div>
+
+
+<script src="{{ url_for('static', filename='js/receipt_detail.js') }}"></script>
+
+</body>
+</html>
+

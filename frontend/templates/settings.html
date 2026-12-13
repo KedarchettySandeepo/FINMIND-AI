@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINMIND AI | Settings</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/settings.css') }}">
+</head>
+<body>
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">F</div>
+            <span>FINMIND<span class="brand-ai"> AI</span></span>
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+        <nav>
+            <a href="/" class="nav-link">◈ Dashboard</a>
+            <a href="/upload" class="nav-link">＋ Upload Receipt</a>
+            <a href="/expenses" class="nav-link">▤ Expenses</a>
+            <a href="/analytics" class="nav-link">▥ Analytics</a>
+            <a href="/anomalies" class="nav-link">⌁ Expense Intelligence</a>
+            <a href="/reports" class="nav-link">▧ Reports</a>
+            <a href="/settings" class="nav-link active">⚙ Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="ai-status">
+                <span class="status-dot"></span>
+                AI SYSTEM ONLINE
+            </div>
+            <p>FINMIND AI v1.0</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">WORKSPACE / SETTINGS</p>
+                <h1>Settings</h1>
+                <p class="subtitle">Configure your FINMIND AI workspace.</p>
+            </div>
+        </header>
+
+        <div id="settingsStatus" class="settings-status">
+            Settings are stored in this browser.
+        </div>
+
+        <section class="settings-grid">
+
+            <article class="settings-card">
+                <div class="settings-card-heading">
+                    <span class="settings-icon">⚙</span>
+                    <div>
+                        <h2>General Preferences</h2>
+                        <p>Customize your dashboard experience.</p>
+                    </div>
+                </div>
+
+                <div class="settings-field">
+                    <label for="displayName">Display Name</label>
+                    <input id="displayName" type="text"
+                           placeholder="Enter display name" maxlength="60">
+                </div>
+
+                <div class="settings-field">
+                    <label for="preferredCurrency">Preferred Display Currency</label>
+                    <select id="preferredCurrency">
+                        <option value="INR">INR — Indian Rupee</option>
+                    </select>
+                    <small>Analytics currently use INR.</small>
+                </div>
+
+                <div class="settings-field">
+                    <label for="defaultAnalyticsPeriod">Default Analytics Period</label>
+                    <select id="defaultAnalyticsPeriod">
+                        <option value="7">Last 7 days</option>
+                        <option value="30" selected>Last 30 days</option>
+                        <option value="all">All time</option>
+                    </select>
+                </div>
+            </article>
+
+            <article class="settings-card">
+                <div class="settings-card-heading">
+                    <span class="settings-icon">✦</span>
+                    <div>
+                        <h2>AI Processing</h2>
+                        <p>Your receipt intelligence engine.</p>
+                    </div>
+                </div>
+
+                <div class="settings-detail">
+                    <span>Receipt extraction</span>
+                    <strong>Gemini AI</strong>
+                </div>
+                <div class="settings-detail">
+                    <span>Receipt review</span>
+                    <strong>Manual confirmation</strong>
+                </div>
+                <div class="settings-detail">
+                    <span>Anomaly detection</span>
+                    <strong>Rule-based analysis</strong>
+                </div>
+                <div class="settings-detail">
+                    <span>Image formats</span>
+                    <strong>JPG, PNG, WEBP</strong>
+                </div>
+                <div class="settings-detail">
+                    <span>Maximum upload size</span>
+                    <strong>10 MB</strong>
+                </div>
+            </article>
+
+            <article class="settings-card">
+                <div class="settings-card-heading">
+                    <span class="settings-icon">◈</span>
+                    <div>
+                        <h2>System Status</h2>
+                        <p>Check your application APIs.</p>
+                    </div>
+                </div>
+
+                <div class="settings-detail">
+                    <span>Flask API</span>
+                    <strong id="apiStatus">Not checked</strong>
+                </div>
+                <div class="settings-detail">
+                    <span>Anomaly Engine</span>
+                    <strong id="anomalyStatus">Not checked</strong>
+                </div>
+                <div class="settings-detail">
+                    <span>Analytics API</span>
+                    <strong id="analyticsStatus">Not checked</strong>
+                </div>
+
+                <button id="checkSystemBtn"
+                        type="button"
+                        class="settings-secondary-button">
+                    ↻ Check System Status
+                </button>
+            </article>
+
+            <article class="settings-card">
+                <div class="settings-card-heading">
+                    <span class="settings-icon">▧</span>
+                    <div>
+                        <h2>Data & Exports</h2>
+                        <p>Access your financial records.</p>
+                    </div>
+                </div>
+
+                <div class="settings-detail">
+                    <span>Expense records</span>
+                    <a href="/expenses">View expenses →</a>
+                </div>
+                <div class="settings-detail">
+                    <span>PDF report</span>
+                    <a href="/api/reports/pdf">Download PDF →</a>
+                </div>
+                <div class="settings-detail">
+                    <span>CSV report</span>
+                    <a href="/api/reports/csv">Download CSV →</a>
+                </div>
+            </article>
+
+        </section>
+
+        <div class="settings-actions">
+            <button id="resetSettingsBtn"
+                    type="button"
+                    class="settings-secondary-button">
+                Reset Preferences
+            </button>
+
+            <button id="saveSettingsBtn"
+                    type="button"
+                    class="settings-primary-button">
+                Save Preferences
+            </button>
+        </div>
+
+        <footer>
+            FINMIND AI © 2026 · Intelligent Expense Management
+        </footer>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/settings.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINMIND AI | Analytics</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/analytics.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">F</div>
+            <span>FINMIND<span class="brand-ai"> AI</span></span>
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav>
+            <a href="/" class="nav-link">◈ Dashboard</a>
+            <a href="/upload" class="nav-link">＋ Upload Receipt</a>
+            <a href="/expenses" class="nav-link">▤ Expenses</a>
+            <a href="/analytics" class="nav-link active">▥ Analytics</a>
+            <a href="/anomalies" class="nav-link">⌁ Expense Intelligence</a>
+            <a href="/reports" class="nav-link">▧ Reports</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="ai-status">
+                <span class="status-dot"></span>
+                AI SYSTEM ONLINE
+            </div>
+            <p>FINMIND AI v1.0</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">WORKSPACE / ANALYTICS</p>
+                <h1>Financial Analytics</h1>
+                <p class="subtitle">
+                    Understand where your money goes.
+                </p>
+            </div>
+
+            <div class="analytics-actions">
+                <select id="periodFilter" aria-label="Analytics period">
+                    <option value="7">Last 7 days</option>
+                    <option value="30" selected>Last 30 days</option>
+                    <option value="all">All time</option>
+                </select>
+
+                <button id="refreshAnalytics" class="primary-button">
+                    ↻ Refresh
+                </button>
+            </div>
+        </header>
+
+        <div id="analyticsStatus" class="analytics-status">
+            Loading financial analytics...
+        </div>
+
+        <p id="analyticsUpdated" class="updated-text"></p>
+
+        <!-- SUMMARY -->
+        <section class="stats-grid analytics-stats">
+
+            <div class="stat-card">
+                <p>Total Expenses</p>
+                <h2 id="totalExpenses">₹0.00</h2>
+                <span>Converted to INR</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Receipts</p>
+                <h2 id="totalReceipts">0</h2>
+                <span>Processed receipts</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Average Expense</p>
+                <h2 id="averageExpense">₹0.00</h2>
+                <span>Per receipt</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Tax</p>
+                <h2 id="totalTax">₹0.00</h2>
+                <span>Recorded tax</span>
+            </div>
+
+        </section>
+
+        <!-- CHARTS -->
+        <section class="analytics-chart-grid">
+
+            <div class="panel analytics-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Spending Trends</h3>
+                        <p>Expense movement over time</p>
+                    </div>
+                </div>
+
+                <div class="analytics-chart-container">
+                    <canvas id="spendingChart"></canvas>
+                    <p id="spendingEmpty" class="chart-empty" hidden>
+                        No spending trend data available.
+                    </p>
+                </div>
+            </div>
+
+            <div class="panel analytics-panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Category Distribution</h3>
+                        <p>How expenses are distributed</p>
+                    </div>
+                </div>
+
+                <div class="analytics-chart-container">
+                    <canvas id="categoryChart"></canvas>
+                    <p id="categoryEmpty" class="chart-empty" hidden>
+                        No category data available.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- TOP MERCHANTS -->
+        <section class="panel analytics-panel merchant-panel">
+            <div class="panel-header">
+                <div>
+                    <h3>Top Merchants</h3>
+                    <p>Merchants with the highest recorded spending</p>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>MERCHANT</th>
+                            <th>TRANSACTIONS</th>
+                            <th>TOTAL SPENDING</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="topMerchantsTable">
+                        <tr>
+                            <td colspan="3">Loading merchants...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- RECENT TRANSACTIONS -->
+        <section class="panel analytics-panel recent-panel">
+            <div class="panel-header">
+                <div>
+                    <h3>Recent Transactions</h3>
+                    <p>Latest recorded expenses</p>
+                </div>
+
+                <a href="/expenses" class="view-all">View all →</a>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>MERCHANT</th>
+                            <th>DATE</th>
+                            <th>CATEGORY</th>
+                            <th>AMOUNT</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentTransactionsTable">
+                        <tr>
+                            <td colspan="4">Loading transactions...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            FINMIND AI © 2026 · Intelligent Expense Management
+        </footer>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+
+</body>
+</html>

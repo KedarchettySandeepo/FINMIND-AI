@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINMIND AI | Upload Receipt</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/upload.css') }}">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">F</div>
+            <span>FINMIND<span class="brand-ai"> AI</span></span>
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav>
+            <a href="/" class="nav-link">◈ Dashboard</a>
+            <a href="/upload" class="nav-link active">＋ Upload Receipt</a>
+            <a href="/expenses" class="nav-link">▤ Expenses</a>
+            <a href="/analytics" class="nav-link">▥ Analytics</a>
+            <a href="/anomalies" class="nav-link">⌁ Expense Intelligence</a>
+            <a href="/reports" class="nav-link">▧ Reports</a>
+            <a href="/settings" class="nav-link">⚙ Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="ai-status">
+                <span class="status-dot"></span>
+                AI SYSTEM ONLINE
+            </div>
+            <p>FINMIND AI v1.0</p>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="page-header">
+            <div>
+                <p class="breadcrumb">WORKSPACE / RECEIPTS</p>
+                <h1>Upload Receipt</h1>
+                <p>Turn your receipts into organized financial records.</p>
+            </div>
+        </header>
+
+        <section class="upload-container">
+
+            <div class="upload-card">
+
+                <div class="upload-heading">
+                    <h2>Upload your receipt</h2>
+                    <p>Our AI extracts the merchant, date, items and totals.</p>
+                </div>
+
+                <div id="dropZone" class="drop-zone">
+                    <input
+                        type="file"
+                        id="receiptInput"
+                        accept="image/jpeg,image/png,image/webp"
+                        hidden
+                    >
+
+                    <div class="upload-icon">↑</div>
+                    <h3>Drag and drop your receipt here</h3>
+                    <p>or</p>
+
+                    <button type="button" id="browseBtn" class="primary-button">
+                        Browse Files
+                    </button>
+
+                    <p class="upload-hint">
+                        JPG, PNG or WEBP · Maximum 10 MB
+                    </p>
+                </div>
+
+                <div id="previewSection" hidden>
+                    <h3>Selected Receipt</h3>
+
+                    <img
+                        id="receiptPreview"
+                        src=""
+                        alt="Receipt preview"
+                        style="max-width:100%;max-height:350px;object-fit:contain;"
+                    >
+
+                    <p id="selectedFilename"></p>
+
+                    <button type="button" id="analyzeBtn" class="primary-button">
+                        ✦ Analyze with AI
+                    </button>
+                </div>
+
+                <div id="uploadStatus" role="status" aria-live="polite"></div>
+
+                <section id="resultSection" hidden>
+
+                    <div class="review-heading">
+                        <h2>Review Extracted Information</h2>
+                        <p>Verify and correct the AI results before saving.</p>
+                    </div>
+
+                    <div id="warningsContainer" aria-live="polite"></div>
+
+                    <div class="review-grid">
+
+                        <div class="form-group">
+                            <label for="merchantName">Merchant Name</label>
+                            <input id="merchantName" type="text">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="transactionDate">Transaction Date</label>
+                            <input id="transactionDate" type="date">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category">
+                                <option value="Food">Food</option>
+                                <option value="Travel">Travel</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Office">Office</option>
+                                <option value="Healthcare">Healthcare</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="currency">Currency</label>
+                            <input
+                                id="currency"
+                                type="text"
+                                maxlength="3"
+                                placeholder="INR"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subtotal">Subtotal</label>
+                            <input id="subtotal" type="number" step="0.01" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="taxAmount">Tax Amount</label>
+                            <input id="taxAmount" type="number" step="0.01" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="totalAmount">Total Amount</label>
+                            <input id="totalAmount" type="number" step="0.01" min="0">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="paymentMethod">Payment Method</label>
+                            <input
+                                id="paymentMethod"
+                                type="text"
+                                placeholder="Cash / Card / UPI"
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="items-section">
+                        <div class="items-heading">
+                            <h3>Receipt Items</h3>
+                            <button type="button" id="addItemBtn" class="secondary-button">
+                                + Add Item
+                            </button>
+                        </div>
+
+                        <div id="itemsContainer"></div>
+                    </div>
+
+                    <div class="review-actions">
+                        <button type="button" id="cancelReviewBtn" class="secondary-button">
+                            Cancel
+                        </button>
+
+                        <button type="button" id="confirmSaveBtn" class="primary-button">
+                            Confirm and Save Receipt
+                        </button>
+                    </div>
+
+                </section>
+
+                <section id="successSection" hidden>
+                    <h2>✓ Receipt Saved Successfully!</h2>
+                    <p id="successMessage"></p>
+
+                    <a href="/expenses" class="secondary-button">
+                        View Expenses
+                    </a>
+
+                    <button type="button" id="uploadAnotherBtn" class="primary-button">
+                        Upload Another Receipt
+                    </button>
+                </section>
+
+            </div>
+
+        </section>
+
+        <footer class="page-footer">
+            FINMIND AI © 2026 · Intelligent Expense Management
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+
+</body>
+</html>

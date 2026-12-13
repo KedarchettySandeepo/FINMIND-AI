@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINMIND AI | Reports</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/reports.css') }}">
+</head>
+
+<body>
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">F</div>
+            <span>FINMIND<span class="brand-ai"> AI</span></span>
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav>
+            <a href="/" class="nav-link">◈ Dashboard</a>
+            <a href="/upload" class="nav-link">＋ Upload Receipt</a>
+            <a href="/expenses" class="nav-link">▤ Expenses</a>
+            <a href="/analytics" class="nav-link">▥ Analytics</a>
+            <a href="/anomalies" class="nav-link">⌁ Expense Intelligence</a>
+            <a href="/reports" class="nav-link active">▧ Reports</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="ai-status">
+                <span class="status-dot"></span>
+                AI SYSTEM ONLINE
+            </div>
+            <p>FINMIND AI v1.0</p>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <p class="breadcrumb">WORKSPACE / REPORTS</p>
+                <h1>Financial Reports</h1>
+                <p class="subtitle">
+                    Generate and export your expense records.
+                </p>
+            </div>
+
+            <div class="report-header-actions">
+                <span class="live-indicator">● LIVE DATA</span>
+            </div>
+
+        </header>
+
+        <!-- STATUS -->
+        <div id="reportStatus" class="report-status">
+            Preparing your report dashboard...
+        </div>
+
+        <!-- SUMMARY -->
+        <section class="stats-grid report-stats">
+
+            <div class="stat-card">
+                <p>Total Expenses</p>
+                <h2 id="reportTotalExpenses">₹0.00</h2>
+                <span>Converted to INR</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Receipts</p>
+                <h2 id="reportTotalReceipts">0</h2>
+                <span>Recorded transactions</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Average Expense</p>
+                <h2 id="reportAverageExpense">₹0.00</h2>
+                <span>Per receipt</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Unconverted Receipts</p>
+                <h2 id="reportUnconverted">0</h2>
+                <span>Missing INR conversion</span>
+            </div>
+
+        </section>
+
+        <!-- EXPORT SECTION -->
+        <section class="report-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Export Your Reports</h2>
+                    <p>Select a format to download your expense report.</p>
+                </div>
+            </div>
+
+            <div class="report-grid">
+
+                <!-- PDF -->
+                <article class="report-card">
+
+                    <div class="report-icon pdf-icon">
+                        PDF
+                    </div>
+
+                    <div class="report-card-content">
+                        <h3>PDF Expense Report</h3>
+
+                        <p>
+                            Download a formatted financial report
+                            suitable for viewing, printing and sharing.
+                        </p>
+
+                        <ul>
+                            <li>Expense transaction details</li>
+                            <li>Currency-wise totals</li>
+                            <li>Formatted PDF document</li>
+                        </ul>
+                    </div>
+
+                    <a
+                        href="/api/reports/pdf"
+                        class="report-download pdf-download"
+                        id="downloadPdf">
+                        ↓ Download PDF
+                    </a>
+
+                </article>
+
+                <!-- CSV -->
+                <article class="report-card">
+
+                    <div class="report-icon csv-icon">
+                        CSV
+                    </div>
+
+                    <div class="report-card-content">
+                        <h3>CSV Expense Report</h3>
+
+                        <p>
+                            Export structured expense data for
+                            spreadsheets and further analysis.
+                        </p>
+
+                        <ul>
+                            <li>Receipt-level data</li>
+                            <li>Merchant and category information</li>
+                            <li>Currency and amount details</li>
+                        </ul>
+                    </div>
+
+                    <a
+                        href="/api/reports/csv"
+                        class="report-download csv-download"
+                        id="downloadCsv">
+                        ↓ Download CSV
+                    </a>
+
+                </article>
+
+            </div>
+        </section>
+
+        <!-- REPORT INFORMATION -->
+        <section class="panel report-information">
+
+            <div class="panel-header">
+                <div>
+                    <h3>Report Information</h3>
+                    <p>How FINMIND AI handles your financial exports.</p>
+                </div>
+            </div>
+
+            <div class="report-info-grid">
+
+                <div class="info-item">
+                    <span class="info-number">01</span>
+                    <div>
+                        <h4>Original Currency</h4>
+                        <p>
+                            Original receipt amounts and currency
+                            information are retained in your records.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-number">02</span>
+                    <div>
+                        <h4>INR Conversion</h4>
+                        <p>
+                            Available currency conversions are
+                            represented using INR equivalents.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-number">03</span>
+                    <div>
+                        <h4>Unconverted Receipts</h4>
+                        <p>
+                            Receipts without a valid conversion
+                            are identified separately.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-number">04</span>
+                    <div>
+                        <h4>Export Generation</h4>
+                        <p>
+                            Reports are generated by the FINMIND AI
+                            backend when you request a download.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            FINMIND AI © 2026 · Intelligent Expense Management
+        </footer>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+
+</body>
+</html>

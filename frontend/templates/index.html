@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINMIND AI | Expense Intelligence</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">F</div>
+            <span>FINMIND<span class="brand-ai"> AI</span></span>
+        </div>
+
+        <p class="nav-label">WORKSPACE</p>
+
+        <nav>
+            <a href="/" class="nav-link active">◈ Dashboard</a>
+            <a href="/upload" class="nav-link">＋ Upload Receipt</a>
+            <a href="/expenses" class="nav-link">▤ Expenses</a>
+            <a href="/analytics" class="nav-link">▥ Analytics</a>
+            <a href="/reports" class="nav-link">▧ Reports</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="ai-status">
+                <span class="status-dot"></span>
+                AI SYSTEM ONLINE
+            </div>
+            <p>FINMIND AI v1.0</p>
+        </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">WORKSPACE / OVERVIEW</p>
+                <h1>Dashboard</h1>
+                <p class="subtitle">Your financial intelligence at a glance.</p>
+            </div>
+
+            <div class="topbar-actions">
+                <span class="live-indicator">● LIVE DATA</span>
+                <a href="/upload" class="primary-button">+ Upload Receipt</a>
+            </div>
+        </header>
+
+        <!-- Summary cards -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Expenses</p>
+                <h2 id="totalExpenses">₹0.00</h2>
+                <span>All recorded expenses</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Receipts</p>
+                <h2 id="totalReceipts">0</h2>
+                <span>Processed receipts</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Average Expense</p>
+                <h2 id="averageExpense">₹0.00</h2>
+                <span>Per receipt</span>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Tax</p>
+                <h2 id="totalTax">₹0.00</h2>
+                <span>Recorded tax amount</span>
+            </div>
+
+        </section>
+
+        <!-- Charts -->
+        <section class="charts-grid">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Monthly Spending</h3>
+                        <p>Expense trends over time</p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="monthlyChart"></canvas>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h3>Spending Categories</h3>
+                        <p>Expense distribution</p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Transactions -->
+        <section class="panel transactions-panel">
+
+            <div class="panel-header">
+                <div>
+                    <h3>Recent Transactions</h3>
+                    <p>Your latest processed receipts</p>
+                </div>
+
+                <a href="/expenses" class="view-all">View all →</a>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>MERCHANT</th>
+                            <th>DATE</th>
+                            <th>CATEGORY</th>
+                            <th>AMOUNT</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="transactionsTable">
+                        <tr>
+                            <td colspan="4">Loading transactions...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Export -->
+        <section class="export-panel">
+            <div>
+                <h3>Your reports are ready</h3>
+                <p>Export your expense records whenever you need them.</p>
+            </div>
+
+            <div class="export-actions">
+                <a href="/api/reports/pdf" class="secondary-button">↓ Download PDF</a>
+                <a href="/api/reports/csv" class="secondary-button">↓ Download CSV</a>
+            </div>
+        </section>
+
+        <footer>
+            FINMIND AI © 2026 · Intelligent Expense Management
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>

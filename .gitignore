@@ -1,0 +1,33 @@
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# Uploads and generated data
+uploads/
+reports/pdf/
+reports/csv/
+*.log
+
+# Database backups
+*.sqlite3
+*.db
+database/backups/
+*.sql.bak
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,447 @@
+
+/* =========================================
+   FINMIND AI - EXPENSE MANAGEMENT
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #0b0a13;
+    color: #f5f3ff;
+    font-family: Inter, Arial, sans-serif;
+}
+
+.app-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 270px;
+    min-width: 270px;
+    background: #11101c;
+    border-right: 1px solid #292638;
+    padding: 30px 21px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 60px;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: #793de3;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.brand h2 {
+    font-size: 21px;
+    margin: 0;
+}
+
+.brand span {
+    color: #a77aff;
+}
+
+.sidebar-label,
+.eyebrow {
+    color: #a58bff;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.sidebar-nav a {
+    color: #aaa5c0;
+    text-decoration: none;
+    padding: 13px 14px;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    color: #b69aff;
+    background: #29213e;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    color: #858097;
+    font-size: 12px;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 42px 48px;
+}
+
+.page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    font-size: 34px;
+    margin: 8px 0;
+}
+
+.page-header p {
+    color: #9994ac;
+}
+
+.upload-button {
+    background: #8951ed;
+    color: white;
+    padding: 13px 20px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.upload-button:hover {
+    background: #a071ff;
+}
+
+/* STAT CARDS */
+
+.expense-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.expense-stat-card {
+    background: #171622;
+    border: 1px solid #302d40;
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.expense-stat-card span {
+    color: #9994ac;
+    font-size: 13px;
+}
+
+.expense-stat-card h2 {
+    font-size: 30px;
+    margin: 12px 0 0;
+}
+
+/* FILTER TOOLBAR */
+
+.expense-toolbar {
+    display: grid;
+    grid-template-columns: minmax(180px, 2fr) repeat(3, minmax(120px, 1fr)) auto auto;
+    gap: 12px;
+    padding: 20px;
+    margin-bottom: 25px;
+    background: #171622;
+    border: 1px solid #302d40;
+    border-radius: 14px;
+}
+
+.expense-toolbar input,
+.expense-toolbar select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    background: #100f19;
+    border: 1px solid #383349;
+    border-radius: 8px;
+    color: #f5f3ff;
+    outline: none;
+    font-size: 13px;
+}
+
+.expense-toolbar input:focus,
+.expense-toolbar select:focus {
+    border-color: #9665f5;
+}
+
+.expense-toolbar input::placeholder {
+    color: #777187;
+}
+
+.expense-toolbar button {
+    padding: 12px 17px;
+    border: none;
+    border-radius: 8px;
+    background: #8951ed;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.expense-toolbar button:hover {
+    background: #a071ff;
+}
+
+.expense-toolbar .reset-button {
+    background: #292638;
+    color: #c5bdd8;
+}
+
+.expense-toolbar .reset-button:hover {
+    background: #39334d;
+}
+
+/* TRANSACTION TABLE */
+
+.expenses-table-card {
+    background: #171622;
+    border: 1px solid #302d40;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.table-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px;
+    border-bottom: 1px solid #302d40;
+}
+
+.table-heading h2 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.table-heading span {
+    color: #918aa5;
+    font-size: 12px;
+}
+
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+thead {
+    background: #14131e;
+}
+
+th {
+    color: #938ca8;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+th,
+td {
+    padding: 18px 20px;
+    border-bottom: 1px solid #302d40;
+}
+
+td {
+    color: #d8d3e5;
+    font-size: 13px;
+}
+
+tbody tr {
+    transition: background 0.2s;
+}
+
+tbody tr:hover {
+    background: #201d2d;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 45px 20px;
+    color: #918aa5;
+}
+
+.category-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #30234b;
+    color: #c4a6ff;
+    font-size: 11px;
+}
+
+.action-button {
+    background: #29213e;
+    color: #c4a6ff;
+    border: 1px solid #48376a;
+    padding: 7px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.action-button:hover {
+    background: #3b2b59;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+    .expense-toolbar {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .expense-toolbar input[type="search"] {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 800px) {
+    .sidebar {
+        width: 190px;
+        min-width: 190px;
+        padding: 20px 12px;
+    }
+
+    .main-content {
+        padding: 25px 18px;
+    }
+
+    .expense-toolbar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 15px;
+    }
+
+    .brand {
+        margin-bottom: 20px;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .main-content {
+        padding: 22px 15px;
+    }
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .expense-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .expense-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .expense-toolbar input[type="search"] {
+        grid-column: auto;
+    }
+}
+
+/* Action buttons */
+
+.action-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 13px;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+    border: 1px solid #39304f;
+}
+
+.view-button {
+    background: rgba(139, 92, 246, 0.15);
+    color: #b99aff;
+}
+
+.view-button:hover {
+    background: #8b5cf6;
+    color: white;
+}
+
+.delete-button {
+    background: rgba(239, 68, 68, 0.10);
+    color: #ff8585;
+}
+
+.delete-button:hover {
+    background: #dc2626;
+    color: white;
+}
+
+.action-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.missing-receipt {
+    color: #999;
+    font-size: 12px;
+}
